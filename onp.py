@@ -60,35 +60,35 @@ def rozbij(tekst):
 
 def do_onp(lista):
     onp = []
-    stos = []
+    tymcz = []
     waga = {"+": 1,  "-": 1, "*": 2 , "/":  2}
 
     for elem in lista:
         if type(elem ) == int or type( elem) ==  float:
             onp.append(elem)
         elif elem == "(":
-            stos.append( elem)
+            tymcz.append( elem)
         elif elem == ")":
             znaleziono = False
-            while len(stos ) > 0:
-                zdjety = stos.po()
+            while len(tymcz ) > 0:
+                zdjety = tymcz.po()
                 if zdjety  == "(":
                     znaleziono = True
                     break
                 onp.append(zdjety)
             if not znaleziono:
-                print("Blad: zle nawiasy")
+                print("Bald: zle nawiasy")
                 raise SystemExit
         elif  elem in waga:
-            while len(stos ) >  0 and stos [ -1] != "(" and waga[stos[-1]] >= waga[elem]:
-                onp.append( stos.pop())
-            stos.append( elem)
+            while len(tymcz ) >  0 and tymcz [ -1] != "(" and waga[tymcz[-1]] >= waga[elem]:
+                onp.append( tymcz.pop())
+            tymcz.append( elem)
         else:
             print("Blad: zle wyrazenie " )
             raise SystemExit
 
-    while len(stos) > 0:
-        zdjety = stos.pop()
+    while len(tymcz) > 0:
+        zdjety = tymcz.pop()
         if zdjety == "(":
             print("Blad: zle nawiasy")
             raise SystemExit
@@ -100,7 +100,7 @@ def policz(onp):
     stos = [ ]
 
     for x in  onp:
-        if type(x)  == int  or type(x) == float:
+        if type(x )  == int  or type(x) == float:
             stos.append( x)
         else:
             if len(stos)  < 2:
@@ -109,13 +109,13 @@ def policz(onp):
             b =  stos.pop()
             a = stos.pop( )
             if x == "+":
-                stos.append(dodaj(a, b))
+                stos.append(dodaj(a,  b))
             elif x == "-":
-                stos.append(odejmij(a, b))
+                stos.append( odejmij(a, b))
             elif x == "*":
                 stos.append(pomnoz(a, b))
             elif x == "/":
-                stos.append(podziel(a, b))
+                stos.append(podziel (a, b))
 
     if len(stos) != 1:
         print("Blad: zle wyrazenie")
@@ -128,9 +128,9 @@ def policz(onp):
 
 
 def main():
-    tekst = input("Podaj wyrazenie: ")
-    lista = rozbij(tekst)
-    onp = do_onp(lista)
+    tekst = input("Podaj wyrzenie: ")
+    lista = rozbij( tekst)
+    onp = do_onp(lista )
     wynik = policz(onp)
     print("ONP:", " ", onp)
     print("Wynik:", wynik)
